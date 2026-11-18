@@ -1,0 +1,42 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+#terminal {
+  background-color: black;
+  height: 100vh;
+    color: greenyellow;
+      padding: 2rem;
+}
+
+#terminal h1 {
+  color: greenyellow;
+  text-align: center;
+  padding: 2rem;
+}
+
+#prompt-container > div{
+  display: flex;
+}
+
+#prompt-container p {
+  color: white;
+}
+
+#prompt-input {
+  background-color: black;
+  color: greenyellow;
+  border: none;
+  caret-color: red;
+  outline: none;
+  padding-left: 0.3rem;
+  width: 100%;
+}
+
+.line{
+    padding-block: 2rem;
+}
+
+
