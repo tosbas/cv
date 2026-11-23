@@ -7,8 +7,8 @@
 #terminal {
   background-color: black;
   height: 100vh;
-    color: greenyellow;
-      padding: 2rem;
+  color: greenyellow;
+  padding: 2rem;
 }
 
 #terminal h1 {
@@ -17,7 +17,7 @@
   padding: 2rem;
 }
 
-#prompt-container > div{
+#prompt-container > div {
   display: flex;
 }
 
@@ -35,8 +35,14 @@
   width: 100%;
 }
 
-.line{
-    padding-block: 2rem;
+span{
+  padding-left: 0.3rem;
 }
 
+.line {
+  padding-block: 2rem;
+}
 
+.line p{
+  padding-right: 1.1rem;
+}
