@@ -1,18 +1,29 @@
+:root {
+  --primary-color: rgba(0, 0, 0, 1);
+  --secondary-color: hsl(123, 100%, 44%);
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
 }
 
+body {
+  background-color: var(--primary-color);
+}
+
 #terminal {
-  background-color: black;
   height: 100vh;
-  color: greenyellow;
+  color: var(--secondary-color);
   padding: 2rem;
+  position: relative;
+  opacity: 0;
+  animation: showTerminal 0s 5s forwards;
 }
 
 #terminal h1 {
-  color: greenyellow;
+  color: var(--secondary-color);
   text-align: center;
   padding: 2rem;
 }
@@ -35,7 +46,7 @@
   width: 100%;
 }
 
-span{
+span {
   padding-left: 0.3rem;
 }
 
@@ -43,6 +54,50 @@ span{
   padding-block: 2rem;
 }
 
-.line p{
-  padding-right: 1.1rem;
+.line p {
+  padding-right: 2rem;
+}
+
+#loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: black;
+  color: var(--secondary-color);
+  font-family: monospace;
+  animation: hideLoader 0s 5s forwards;
+  pointer-events: none;
+}
+
+#loader::after {
+  content: "Initialisation...";
+  animation: loaderText 3s steps(1) forwards;
+}
+
+@keyframes loaderText {
+  0% {
+    content: "Initialisation...";
+  }
+
+  50% {
+    content: "Chargement des ressources...";
+  }
+
+  100% {
+    content: "Démarrage terminé !";
+  }
+}
+
+@keyframes hideLoader {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes showTerminal {
+  to {
+    opacity: 1;
+  }
 }

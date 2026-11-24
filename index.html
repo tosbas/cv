@@ -7,12 +7,16 @@
     <title>CV - Desforges Thomas</title>
   </head>
   <body>
-    <div id="terminal">
-      <h1>Bienvenue sur mon CV</h1>
-      <div id="prompt-container">
+    <div id="loader" role="status" aria-label="Chargement du CV">
+      <p>Initializing portfolio...</p>
+      <div class="progress" aria-hidden="true">
+        <span></span>
       </div>
     </div>
-
+    <div id="terminal">
+      <h1>Bienvenue sur mon CV</h1>
+      <div id="prompt-container"></div>
+    </div>
     <script src="./main.js"></script>
   </body>
 </html>

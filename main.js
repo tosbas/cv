@@ -5,6 +5,9 @@ const files = {
         "Mon_cv.txt": "Hello world",
         Doc: {
             test: "ceci est un test"
+        },
+        ".secret_doc": {
+            test: "dgddgdgdg"
         }
     },
     ".secret": {
@@ -24,7 +27,8 @@ const getCurrentDir = () => {
 const createElement = (content) => {
     const line = document.createElement("div");
     line.classList.add("line");
-    line.textContent = content;
+    line.style.whiteSpace = "pre";
+    line.innerHTML = content;
 
     promptContainer.appendChild(line);
 };
@@ -63,16 +67,22 @@ const createPrompt = () => {
 
 // === COMMANDES ===
 
-const ls = (arg) => {
-    const directory = getCurrentDir();
+"-a split => [-a]"
+const ls = (args) => {
+    const arg = args.split(" ");
 
-    console.log(directory);
+    if (arg[0] !== '-a') {
+        arg[1] = arg[0];
+        arg[0] = "";
+    }
+
+    const directory = arg[1] ? getCurrentDir()[arg[1]] : getCurrentDir();
 
     const entries = Object.keys(directory).filter(name =>
-        arg === "-a" || !name.startsWith(".")
+        arg[0] === "-a" || !name.startsWith(".")
     );
 
-    createElement(entries.join(" "));
+    createElement(entries.join("      "));
 };
 
 const cd = (arg) => {
