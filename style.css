@@ -18,8 +18,10 @@ body {
   color: var(--secondary-color);
   padding: 2rem;
   position: relative;
-  opacity: 0;
+  visibility: hidden;
   animation: showTerminal 0s 5s forwards;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 #terminal h1 {
@@ -38,9 +40,10 @@ body {
 
 #prompt-input {
   background-color: black;
-  color: greenyellow;
+  color: var(--secondary-color);
   border: none;
-  caret-color: red;
+  caret-color: var(--secondary-color);
+  caret-shape: block;
   outline: none;
   padding-left: 0.3rem;
   width: 100%;
@@ -51,23 +54,25 @@ span {
 }
 
 .line {
-  padding-block: 2rem;
-}
-
-.line p {
-  padding-right: 2rem;
+  padding-block: 0.5rem;
 }
 
 #loader {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   background: black;
   color: var(--secondary-color);
   font-family: monospace;
-  animation: hideLoader 0s 5s forwards;
+  font-size: 2rem;
+  z-index: 10;
   pointer-events: none;
+  user-select: none;
+  animation: hideLoader 0s 5s forwards;
 }
 
 #loader::after {
@@ -93,11 +98,13 @@ span {
   to {
     opacity: 0;
     visibility: hidden;
+    z-index: 0;
   }
 }
 
 @keyframes showTerminal {
   to {
     opacity: 1;
+    visibility: visible;
   }
 }
